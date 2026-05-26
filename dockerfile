@@ -1,0 +1,18 @@
+FROM node:18
+
+#pasta dentro do computador
+WORKDIR /DOCKER_AULA
+
+#COPIAR ARQUIVOS
+COPY package.json .
+
+#INSTALAR DEPENDENCIAS
+RUN npm install
+
+#COPIAR RESTANTE DO PROJETO
+COPY . .
+
+#PORTA ULTILIZADA
+EXPOSE 3000
+
+CMD [ "node", "app.js" ]
